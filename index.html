@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>📅 스마트 PDF 시간표 제작기</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>📅 PDF 시간표 제작기</h1>
+        <div class="upload-section">
+            <input type="file" id="pdfInput" accept=".pdf">
+            <button id="exportBtn" class="export-btn">📸 이미지로 저장</button>
+            <span id="loadingText" style="display:none; color: #fff;"> 🔄 분석 중...</span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="credit-card">
+                <p>신청 학점</p>
+                <h2 id="totalCredits">0</h2>
+                <button id="clearAllBtn" class="clear-btn">전체 삭제</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="subjectSearch" placeholder="🔍 과목명 검색...">
+            </div>
+
+            <div id="classList" class="scroll-list">
+                <p class="empty-msg">PDF를 업로드하면 과목이 나타납니다.</p>
+            </div>
+        </aside>
+
+        <section class="content" id="captureArea">
+            <div id="timetable" class="timetable-grid"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
